@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: payment-parser
+
+payment-parser:
+  input:
+    file:
+    format: auto
+  batch:
+    size: 65536
+  duckdb:
+    memory-limit: 1GB
+    threads: 4
+    mode: in-memory
+    file: ./data/payments.db
+  export:
+    output-dir: ./output
+    compression: zstd
+  metrics:
+    enabled: true
+    prometheus: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
